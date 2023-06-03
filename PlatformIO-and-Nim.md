@@ -1,0 +1,5 @@
+[PlatformIO](https://platformio.org/) is a cross-platform tool suite that helps the developer bring a compiler, libraries, frameworks, debugger and more into the code editor.  I like PlatformIO for its ease-of-use (especially finding a proper linker script for ARM devices).  However, it can also hide some details from the developer.
+
+Compiling [Nim](https://nim-lang.org/) for an embedded target is a two-step process: compile Nim to C, then cross-compile C to the target.  [nim-platformio](https://github.com/markspanbroek/nim-platformio) automates this process within the PlatformIO environment of my code editor.  I like tools that make my life easier.
+
+I noticed that nim-platformio didn't have STM32 support baked-in and it also hard-coded some of Nim's build options in their Python script that runs the automation.  So I made [a fork](https://github.com/dwhall/nim-platformio/commits/main) to remedy those two things.  The Nim build options go in the project's nim.cfg file.
