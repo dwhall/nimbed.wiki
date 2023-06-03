@@ -3,3 +3,4 @@ This wiki is serving two roles: my developer notes and blog as I learn to use Ni
 Pages:
 - [Using PlatformIO](wiki/PlatformIO-and-Nim)
 - [Using svd2nim](wiki/svd2nim)
+- [Full address vs. base+offset](wiki/full-address-vs-base+offset)
