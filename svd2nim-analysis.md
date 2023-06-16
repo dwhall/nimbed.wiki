@@ -412,3 +412,52 @@ and its disassembly (notice it calls a secondary write procedure):
 **RECOMMENDATION:**
 The resulting assembly is significantly over size.  This implementation
 should be completely replaced.
+
+
+## Item 5: ``modifyIt()`` with >1 operation
+
+We saw in Item 2 above that ``modifyIt()`` with one operation in the body
+compiles to a very efficient sequence of read-modify-write operations.
+Now let's look what happens with more than one operation in the body:
+
+``` nim
+proc main2() =
+  modifyIt(GPIOA.OTYPER):
+    it.OT15 = true
+    it.OT2 = false
+```
+
+The resulting assembly is significantly larger and has three calls out
+to subroutines.  Those subroutines are also rather large.
+
+    08000308 <_Z15main2__main_323v>:
+     8000308:	b530      	push	{r4, r5, lr}
+     800030a:	4d10      	ldr	r5, [pc, #64]	; (800034c <_Z15main2__main_323v+0x44>)
+     800030c:	b087      	sub	sp, #28
+     800030e:	a806      	add	r0, sp, #24
+     8000310:	682b      	ldr	r3, [r5, #0]
+     8000312:	f840 3d14 	str.w	r3, [r0, #-20]!
+     8000316:	f7ff ffaa 	bl	800026e <_ZL51OT15eq___OOZlibZstm5150f525254Zstm5150f525254_84580Rmb.constprop.1>
+     800031a:	2202      	movs	r2, #2
+     800031c:	4611      	mov	r1, r2
+     800031e:	a802      	add	r0, sp, #8
+     8000320:	9c01      	ldr	r4, [sp, #4]
+     8000322:	f7ff ffa1 	bl	8000268 <_ZL51dotdot___OOZlibZstm5150f525254Zstm5150f525254_11434ll>
+     8000326:	9b03      	ldr	r3, [sp, #12]
+     8000328:	f1c3 021f 	rsb	r2, r3, #31
+     800032c:	9b02      	ldr	r3, [sp, #8]
+     800032e:	18d1      	adds	r1, r2, r3
+     8000330:	f04f 33ff 	mov.w	r3, #4294967295
+     8000334:	408b      	lsls	r3, r1
+     8000336:	40d3      	lsrs	r3, r2
+     8000338:	2202      	movs	r2, #2
+     800033a:	4611      	mov	r1, r2
+     800033c:	a804      	add	r0, sp, #16
+     800033e:	ea24 0303 	bic.w	r3, r4, r3
+     8000342:	f7ff ff91 	bl	8000268 <_ZL51dotdot___OOZlibZstm5150f525254Zstm5150f525254_11434ll>
+     8000346:	602b      	str	r3, [r5, #0]
+     8000348:	b007      	add	sp, #28
+     800034a:	bd30      	pop	{r4, r5, pc}
+     800034c:	40020004 	andmi	r0, r2, r4
+
+
