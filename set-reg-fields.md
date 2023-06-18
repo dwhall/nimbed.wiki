@@ -76,8 +76,8 @@ The above code seems overly chatty for a single bit.  That is because the `svd2n
 ```nim
 proc `OT15=`*(r: var GPIOA_OTYPER_Fields, val: bool) {.inline.} =
   var tmp = r.uint32
-  tmp = tmp and bitnot(1'u32 shl 15)
-  if val: tmp = tmp or (1'u32 shl 15)
+  tmp.clearMask(15 .. 15)
+  if val: tmp.setMask(1'u32 shl 15)
   r = tmp.GPIOA_OTYPER_Fields
 ```
 
