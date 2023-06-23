@@ -5,7 +5,7 @@
 EmbeddedSystem := Nim + microcontroller + microkernel + services + application
 
 where 
-* **[Nim](https://github.com/dwhall/nimbed/wiki/nim)** := memory safety + selectable memory management + expressive and elegant.
+* **[Nim](https://github.com/dwhall/nimbed/wiki/nim)** := memory safety + selectable memory management + efficiency + expressive elegance.
 * **[microcontroller](https://github.com/dwhall/nimbed/wiki/microcontroller)** := starting with ARM Cortex-M4.
 * **[microkernel](https://github.com/dwhall/nimbed/wiki/microkernel)** := possibly QP/C based, seL4-inspired microkernel written in Nim.
 * **service** := object binaries that can be loaded into flash de facto and launched as needed by the application.
