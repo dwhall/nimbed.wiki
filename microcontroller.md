@@ -6,4 +6,4 @@ The other reason for choosing the Cortex-M4 is that it has a single-precision fl
 
 ## Ideas I'm not working on yet
 
-* Target the [microkernel](https://github.com/dwhall/nimbed/wiki/microcontroller) to the Raspberry Pi Pico [W] to exercise event-passing over the multi-cores.
+* Target the [microkernel](https://github.com/dwhall/nimbed/wiki/microkernel) to the Raspberry Pi Pico [W] to exercise event-passing over the multi-cores.
