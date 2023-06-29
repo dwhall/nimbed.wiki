@@ -3,7 +3,7 @@ Most recent at the top:
 
 - [Setting >1 register fields](set-reg-fields)
 - [svd2nim analysis](svd2nim-analysis)
-- [stm32f446 blink](wiki/stm32f446-blink)
-- [Full address vs. base+offset](wiki/full-address-vs-base+offset)
-- [Using svd2nim](wiki/svd2nim)
-- [Using PlatformIO](wiki/PlatformIO-and-Nim)
+- [stm32f446 blink](stm32f446-blink)
+- [Full address vs. base+offset](full-address-vs-base+offset)
+- [Using svd2nim](svd2nim)
+- [Using PlatformIO](PlatformIO-and-Nim)
