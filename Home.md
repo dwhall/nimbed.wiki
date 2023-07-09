@@ -11,6 +11,15 @@ where
 * **service** := object binaries that can be loaded into flash de facto and launched as needed by the application.
 * **application** := object binary and configuration that determines the operation of the EmbeddedSystem.
 
+# Products
+
+1. A microkernel for microcontrollers in Nim
+1. A state machine framework for microcontrollers in Nim
+1. An APv6 (compressed IPv6 over LoRa) network stack in Nim
+1. An APv6 to Internet bridge; raspberry pi + LoRa
+1. An APv6 messenger bridge; BT or WiFi smartphone bridge + LoRa
+1. An APv6 node (solar + battery = year-round relay)
+;
 # Development Methodology
 
 1. [Traceability](https://en.wikipedia.org/wiki/Requirements_traceability): Create requirement documents for the system, hardware, software, microkernel, services and application ("SHALL").
